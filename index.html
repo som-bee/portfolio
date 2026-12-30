@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Somnath Bera — Fullstack Developer &amp; DevOps Enthusiast</title>
+  <meta name="description" content="Somnath Bera (@som-bee) — Fullstack Developer at InterraIT, Kolkata. Building .NET, Java, TypeScript, Digital Identity systems, and self-hosted infrastructure.">
+  <meta property="og:title" content="Somnath Bera — sombee.dev">
+  <meta property="og:description" content="Fullstack Developer & DevOps Enthusiast based in Kolkata, India.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sombee.dev">
+  <meta name="theme-color" content="#090d16">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#top" aria-label="Somnath Bera home">
+        <span class="brand-mark">sb</span>
+        <span class="brand-text">sombee.dev</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navMenu" aria-label="Primary">
+        <a href="#about">_about</a>
+        <a href="#experience">_experience</a>
+        <a href="#projects">_projects</a>
+        <a href="#homelab">_homelab</a>
+        <a href="#contact" class="nav-cta">_contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Self-hosted &middot; Kolkata, IN</span>
+        </div>
+
+        <p class="eyebrow">Hi, I am</p>
+        <h1 class="hero-title">Somnath Bera</h1>
+        <p class="hero-role">
+          <span class="prompt">&gt;</span> Fullstack Developer &amp; DevOps Enthusiast
+        </p>
+        <p class="hero-summary">
+          Building reliable web systems with <strong>.NET</strong>, <strong>Java</strong>, and
+          <strong>TypeScript</strong> at InterraIT — and self-hosting my own
+          Linux infrastructure after hours.
+        </p>
+
+        <div class="code-card" aria-label="Quick links snippet">
+          <div class="code-card-bar">
+            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+            <span class="code-card-file">profile.ts</span>
+          </div>
+          <pre><code><span class="tok-kw">const</span> <span class="tok-var">developer</span> = {
+  <span class="tok-key">handle</span>: <span class="tok-str">"@som-bee"</span>,
+  <span class="tok-key">location</span>: <span class="tok-str">"Kolkata, West Bengal, India"</span>,
+  <span class="tok-key">github</span>: <span class="tok-str">"<a href="https://github.com/som-bee" target="_blank" rel="noopener">github.com/som-bee</a>"</span>,
+  <span class="tok-key">focus</span>: [<span class="tok-str">".NET"</span>, <span class="tok-str">"Java"</span>, <span class="tok-str">"TypeScript"</span>, <span class="tok-str">"Docker"</span>],
+};</code></pre>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="https://github.com/som-bee" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+          <a href="https://www.linkedin.com/in/somnath02/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Homage to the 2023 portfolio: playable Tic-Tac-Toe -->
+      <aside class="game-panel" aria-label="Interactive Tic-Tac-Toe mini game">
+        <div class="panel-header">
+          <span class="mono panel-title">// take_a_break.exe</span>
+          <span class="mono panel-badge" id="gameStatus">Your turn (X)</span>
+        </div>
+
+        <div class="board" id="tttBoard" role="grid" aria-label="Tic-Tac-Toe board">
+          <button class="cell" type="button" data-index="0" aria-label="Cell 1"></button>
+          <button class="cell" type="button" data-index="1" aria-label="Cell 2"></button>
+          <button class="cell" type="button" data-index="2" aria-label="Cell 3"></button>
+          <button class="cell" type="button" data-index="3" aria-label="Cell 4"></button>
+          <button class="cell" type="button" data-index="4" aria-label="Cell 5"></button>
+          <button class="cell" type="button" data-index="5" aria-label="Cell 6"></button>
+          <button class="cell" type="button" data-index="6" aria-label="Cell 7"></button>
+          <button class="cell" type="button" data-index="7" aria-label="Cell 8"></button>
+          <button class="cell" type="button" data-index="8" aria-label="Cell 9"></button>
+        </div>
+
+        <div class="game-footer">
+          <div class="score mono">
+            <span>You: <strong id="scoreX">0</strong></span>
+            <span>Pi: <strong id="scoreO">0</strong></span>
+            <span>Draw: <strong id="scoreD">0</strong></span>
+          </div>
+          <button class="btn-mini mono" type="button" id="resetGame">restart()</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section container reveal">
+      <div class="section-head">
+        <span class="mono section-tag">01 / _about</span>
+        <h2>Engineer, tinkerer &amp; open-source builder.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="card about-main">
+          <div class="tab-bar" role="tablist" aria-label="About tabs">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="bio">bio.md</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="education">education.md</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="interests">interests.md</button>
+          </div>
+
+          <div class="tab-content active" id="tab-bio" role="tabpanel">
+            <p>
+              I'm a Computer Science Engineer who enjoys turning messy real-world workflows into clean,
+              dependable software — from enterprise <strong>ASP.NET</strong> web applications and
+              <strong>Java / TypeScript</strong> digital-credential stacks to self-hosted Linux infrastructure.
+            </p>
+            <p>
+              Beyond work, I serve as a Project Coordinator with <strong>Tarakeshwar Green Mates</strong>,
+              contributing to People's Biodiversity Register (PBR) initiatives and environmental awareness programs.
+            </p>
+          </div>
+
+          <div class="tab-content" id="tab-education" role="tabpanel">
+            <p class="mono accent">B.Tech in Computer Science &amp; Engineering</p>
+            <p>Graduated with a <strong>9.64 CGPA</strong>, with hands-on coursework and research in full-stack web engineering, cryptography, digital signatures, blockchain smart contracts, and image steganography.</p>
+            <p>Final-year project: <em>Multi-Layer Digital Validation of Banking Cheque with Digital Signature</em>.</p>
+          </div>
+
+          <div class="tab-content" id="tab-interests" role="tabpanel">
+            <ul class="pill-list">
+              <li>Self-Hosting &amp; Homelabs</li>
+              <li>DevOps &amp; Networking</li>
+              <li>Trekking</li>
+              <li>Cycling</li>
+              <li>Swimming</li>
+              <li>Music</li>
+              <li>Environment &amp; Wildlife</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card skills-card">
+          <h3 class="card-heading">Core Stack</h3>
+          <div class="skill-group">
+            <span class="mono skill-label">Backend &amp; Languages</span>
+            <div class="chip-wrap">
+              <span>C#</span><span>ASP.NET MVC / Web API</span><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>C</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="mono skill-label">Frontend &amp; CMS</span>
+            <div class="chip-wrap">
+              <span>React</span><span>HTML / CSS</span><span>Bootstrap</span><span>Episerver / Optimizely CMS</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <span class="mono skill-label">Data &amp; Infra</span>
+            <div class="chip-wrap">
+              <span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Kafka</span><span>Docker</span><span>Linux</span><span>Tailscale</span><span>Cloudflare</span>
+            </div>
+          </div>
+          <div class="github-stat mono" id="githubStat">
+            <span id="repoCount">19</span> public repos &middot; <span id="followerCount">7</span> followers on <a href="https://github.com/som-bee" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section container reveal">
+      <div class="section-head">
+        <span class="mono section-tag">02 / _experience</span>
+        <h2>Where I've built &amp; contributed.</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item card">
+          <div class="timeline-meta mono">
+            <span class="timeline-date">07/2023 &ndash; Present</span>
+            <span class="timeline-loc">Kolkata, IN</span>
+          </div>
+          <h3>.NET Developer &mdash; InterraIT</h3>
+          <p>
+            Building and maintaining full-stack enterprise web applications with ASP.NET MVC,
+            ASP.NET Web API, C#, Episerver CMS, and Microsoft SQL Server — including a Video Content
+            Management Web Application built on C#, ASP.NET, and SQL Server.
+          </p>
+        </article>
+
+        <article class="timeline-item card">
+          <div class="timeline-meta mono">
+            <span class="timeline-date">Project Intern</span>
+            <span class="timeline-loc">MeitY</span>
+          </div>
+          <h3>National Informatics Centre (NIC)</h3>
+          <p>
+            Developed a smart-contract-based Supply Chain Management System on the Ethereum blockchain,
+            exploring decentralized provenance and transparent workflow automation.
+          </p>
+        </article>
+
+        <article class="timeline-item card">
+          <div class="timeline-meta mono">
+            <span class="timeline-date">Project Intern</span>
+            <span class="timeline-loc">India</span>
+          </div>
+          <h3>Steel Authority of India Limited (SAIL)</h3>
+          <p>
+            Contributed to a Reverse Mentoring System designed to facilitate structured knowledge
+            sharing across teams.
+          </p>
+        </article>
+
+        <article class="timeline-item card">
+          <div class="timeline-meta mono">
+            <span class="timeline-date">Community</span>
+            <span class="timeline-loc">Tarakeswar</span>
+          </div>
+          <h3>Project Coordinator &mdash; Tarakeshwar Green Mates</h3>
+          <p>
+            Coordinating People's Biodiversity Register (PBR) projects, nature-wildlife awareness
+            initiatives, and building the organization's web portal.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container reveal">
+      <div class="section-head head-row">
+        <div>
+          <span class="mono section-tag">03 / _projects</span>
+          <h2>Selected work &amp; experiments.</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="infra">Infra</button>
+          <button class="filter-btn" type="button" data-filter="web">Web</button>
+          <button class="filter-btn" type="button" data-filter="backend">Backend / Security</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="card project-card" data-category="infra">
+          <div class="project-top">
+            <span class="project-cat mono">Infrastructure</span>
+            <span class="project-year mono">2026</span>
+          </div>
+          <h3>Self-Hosted ARM Homelab</h3>
+          <p>
+            Multi-node ARM cluster connected over an encrypted mesh VPN with zero-trust HTTPS
+            tunnels, network-wide DNS filtering, containerized automation, centralized observability,
+            and scheduled cross-node backups.
+          </p>
+          <div class="chip-wrap"><span>Docker</span><span>Linux</span><span>Mesh VPN</span><span>Zero Trust</span></div>
+          <div class="project-links">
+            <a href="#homelab">Architecture &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="backend">
+          <div class="project-top">
+            <span class="project-cat mono">Identity / Backend</span>
+            <span class="project-year mono">2025</span>
+          </div>
+          <h3>DID &amp; Verifiable Credentials Suite</h3>
+          <p>
+            Hands-on work across decentralized identity and digital credentials — spanning
+            <code>inji-certify</code>, <code>inji-web</code>, <code>mimoto</code>,
+            <code>digital-credential-plugin</code>, and containerized <code>eSignet</code> setups.
+          </p>
+          <div class="chip-wrap"><span>Java</span><span>TypeScript</span><span>Docker</span><span>DID</span></div>
+          <div class="project-links">
+            <a href="https://github.com/som-bee/DID" target="_blank" rel="noopener">View Code &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="backend">
+          <div class="project-top">
+            <span class="project-cat mono">Event-Driven</span>
+            <span class="project-year mono">2025</span>
+          </div>
+          <h3>Multimodule POC with Kafka</h3>
+          <p>
+            Proof-of-concept multi-module architecture exploring decoupled service communication and
+            event streaming pipelines with Apache Kafka.
+          </p>
+          <div class="chip-wrap"><span>Kafka</span><span>Microservices</span><span>POC</span></div>
+          <div class="project-links">
+            <a href="https://github.com/som-bee/multimodule-poc-with-kafka" target="_blank" rel="noopener">View Code &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="web">
+          <div class="project-top">
+            <span class="project-cat mono">Web Portal</span>
+            <span class="project-year mono">2024&ndash;2025</span>
+          </div>
+          <h3>Tarakeshwar Green Mates Portal</h3>
+          <p>
+            Website and portal built for Tarakeshwar Green Mates to showcase biodiversity work,
+            environmental programs, and community updates.
+          </p>
+          <div class="chip-wrap"><span>TypeScript</span><span>Web</span><span>Community</span></div>
+          <div class="project-links">
+            <a href="https://github.com/som-bee/green-mates-portal" target="_blank" rel="noopener">Portal Repo &rarr;</a>
+            <a href="https://github.com/som-bee/tgm-web" target="_blank" rel="noopener">Website &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="backend">
+          <div class="project-top">
+            <span class="project-cat mono">Automation</span>
+            <span class="project-year mono">2023</span>
+          </div>
+          <h3>SQL &rarr; CSV &rarr; FTP Data Pipeline</h3>
+          <p>
+            Automated C# / .NET utility for querying SQL data, exporting clean CSV reports, and
+            transferring artifacts reliably over FTP.
+          </p>
+          <div class="chip-wrap"><span>C#</span><span>.NET</span><span>SQL</span><span>FTP</span></div>
+          <div class="project-links">
+            <a href="https://github.com/som-bee/Data-Retrieval-Transfer-SQL-CSV-FTP" target="_blank" rel="noopener">View Code &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="backend">
+          <div class="project-top">
+            <span class="project-cat mono">Security / Final Year</span>
+            <span class="project-year mono">2023</span>
+          </div>
+          <h3>Banking Cheque Digital Validation</h3>
+          <p>
+            Multi-layer cheque verification in Java combining transform-domain image steganography,
+            LSB experiments, and digital signature algorithms to detect tampering.
+          </p>
+          <div class="chip-wrap"><span>Java</span><span>Steganography</span><span>Signatures</span></div>
+          <div class="project-links">
+            <a href="https://github.com/som-bee/image-validation-with-transform-domain-steganography" target="_blank" rel="noopener">View Code &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SELF-HOSTED ARCHITECTURE -->
+    <section id="homelab" class="section container reveal">
+      <div class="section-head">
+        <span class="mono section-tag">04 / _homelab</span>
+        <h2>Designed for simplicity, security &amp; uptime.</h2>
+      </div>
+
+      <div class="homelab-grid">
+        <div class="card node-card">
+          <div class="node-head">
+            <span class="node-dot" aria-hidden="true"></span>
+            <div>
+              <h3>Compute &amp; Hosting <span class="mono muted">&middot; ARM Cluster</span></h3>
+              <p class="mono muted small">Containerized workloads with declarative Compose configs</p>
+            </div>
+          </div>
+          <ul class="node-services mono">
+            <li>Static Edge Hosting &amp; Reverse Proxying</li>
+            <li>Network-Level DNS Filtering</li>
+            <li>Automated Cross-Node Backups</li>
+            <li>Centralized Health &amp; Resource Metrics</li>
+          </ul>
+        </div>
+
+        <div class="card node-card">
+          <div class="node-head">
+            <span class="node-dot cyan" aria-hidden="true"></span>
+            <div>
+              <h3>Networking &amp; Automation</h3>
+              <p class="mono muted small">Private-by-default access with selective public exposure</p>
+            </div>
+          </div>
+          <ul class="node-services mono">
+            <li>Encrypted Mesh VPN (No Open Router Ports)</li>
+            <li>Zero-Trust HTTPS Ingress Tunnels</li>
+            <li>Event-Driven Workflows &amp; Scheduling</li>
+            <li>Self-Hosted Developer Utilities</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card arch-note mono">
+        <span>Visitor</span>
+        <span class="arrow">&rarr;</span>
+        <span>Edge TLS &amp; Zero Trust</span>
+        <span class="arrow">&rarr;</span>
+        <span>Encrypted Tunnel</span>
+        <span class="arrow">&rarr;</span>
+        <span>Containerized Services</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container reveal">
+      <div class="card contact-card">
+        <span class="mono section-tag">05 / _contact</span>
+        <h2>Let's build something useful together.</h2>
+        <p>
+          Always happy to talk .NET, Java, TypeScript, DevOps, self-hosting, or interesting collaborations.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:somnathbera.official@gmail.com" class="btn btn-primary">somnathbera.official@gmail.com</a>
+          <a href="https://github.com/som-bee" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+          <a href="https://www.linkedin.com/in/somnath02/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+          <a href="https://www.instagram.com/somnath.bera_/" target="_blank" rel="noopener" class="btn btn-ghost">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row mono">
+      <span>&copy; <span id="year"></span> Somnath Bera &middot; sombee.dev</span>
+      <span>Hosted on Raspberry Pi 4 &middot; Zero trackers</span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
