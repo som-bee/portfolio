@@ -1,473 +1,374 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Somnath Bera — Software Engineer &amp; Builder</title>
-  <meta name="description" content="Somnath Bera — Fullstack Developer in Kolkata building .NET, Java, TypeScript, decentralized identity, and resilient web systems.">
+  <title>Somnath Bera — sombee.dev</title>
+  <meta name="description" content="Software engineer in Kolkata working with .NET, Java, TypeScript, and digital identity systems.">
   <meta property="og:title" content="Somnath Bera — sombee.dev">
-  <meta property="og:description" content="Fullstack Developer & DevOps Enthusiast — Kolkata, India (22.57° N, 88.36° E).">
+  <meta property="og:description" content="Software engineer in Kolkata working with .NET, Java, TypeScript, and digital identity systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sombee.dev">
-  <meta name="theme-color" content="#0d1411">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=3">
   <script>
     try {
-      const saved = localStorage.getItem("sombee-theme");
+      const saved = localStorage.getItem("sombee-theme-v3");
       if (saved === "light" || saved === "dark") {
         document.documentElement.setAttribute("data-theme", saved);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", saved === "dark" ? "#0e0e0f" : "#fafafa");
       }
     } catch (_) {}
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-  <!-- Atmospheric film grain & topographic backdrop -->
-  <div class="grain" aria-hidden="true"></div>
-  <svg class="topo-bg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="1">
-      <path d="M-80 180 C180 40, 400 260, 680 160 C980 55, 1180 280, 1540 120"/>
-      <path d="M-80 230 C160 80, 430 310, 720 205 C1010 100, 1210 330, 1540 175"/>
-      <path d="M-80 280 C210 130, 450 360, 760 250 C1040 145, 1240 370, 1540 230"/>
-      <path d="M-80 330 C230 190, 480 410, 800 300 C1070 205, 1270 420, 1540 290"/>
-      <path d="M-80 390 C260 260, 520 465, 840 355 C1110 260, 1300 470, 1540 355"/>
-      <path d="M-80 455 C290 330, 560 520, 880 415 C1140 330, 1330 530, 1540 425"/>
-      <ellipse cx="1090" cy="240" rx="220" ry="120" transform="rotate(-14 1090 240)"/>
-      <ellipse cx="1090" cy="240" rx="160" ry="84" transform="rotate(-14 1090 240)"/>
-      <ellipse cx="1090" cy="240" rx="100" ry="50" transform="rotate(-14 1090 240)"/>
-      <ellipse cx="320" cy="540" rx="280" ry="120" transform="rotate(8 320 540)"/>
-      <ellipse cx="320" cy="540" rx="190" ry="76" transform="rotate(8 320 540)"/>
-    </g>
-  </svg>
-
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="Somnath Bera — Home">
-        <span class="monogram">SB</span>
-        <span class="wordmark-text">sombee.dev</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="sombee.dev home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>sombee.dev</span>
       </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#craft">Craft</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <span class="live-clock mono" id="istClock" title="Local time in Kolkata (IST)">IST &mdash;:&mdash;</span>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle daylight / night theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.2"/>
-            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
-          </svg>
-        </button>
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
-          <span></span><span></span>
+      <div class="topbar-right">
+        <nav class="mobile-nav" aria-label="Quick navigation">
+          <a href="#projects">Projects</a>
+          <a href="#background">Background</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span class="theme-label-dark">Dark</span>
+          <span class="theme-label-light">Light</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section id="top" class="hero shell">
-      <div class="hero-left">
-        <div class="coords mono">
-          <span class="signal-dot" aria-hidden="true"></span>
-          <span>22.57&deg; N, 88.36&deg; E &middot; Kolkata, India</span>
+  <div class="layout" id="top">
+    <!-- Sticky left bio rail -->
+    <aside class="rail">
+      <div class="rail-inner">
+        <div>
+          <h1 class="name">Somnath Bera</h1>
+          <p class="role">Software engineer in Kolkata.</p>
+          <p class="bio">
+            I build web apps, APIs, and identity tools with .NET, Java, and TypeScript.
+            Outside work I run a small Linux self-hosted setup and help with software for a local biodiversity group.
+          </p>
+
+          <nav class="side-nav" aria-label="Page sections">
+            <a href="#projects" data-nav="projects" class="active">Projects</a>
+            <a href="#background" data-nav="background">Background</a>
+            <a href="#stack" data-nav="stack">Stack</a>
+            <a href="#contact" data-nav="contact">Contact</a>
+          </nav>
+
+          <div class="rail-links">
+            <button type="button" class="rail-link copy-btn" data-email="somnathbera.official@gmail.com">
+              Copy email
+            </button>
+            <a class="rail-link" href="https://github.com/som-bee" target="_blank" rel="noopener">
+              GitHub <span class="ext" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="rail-link" href="https://www.linkedin.com/in/somnath02/" target="_blank" rel="noopener">
+              LinkedIn <span class="ext" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="rail-link" href="https://www.instagram.com/somnath.bera_/" target="_blank" rel="noopener">
+              Instagram <span class="ext" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="hero-headline">
-          Somnath Bera<br>
-          builds <em>trustworthy</em><br>
-          software &amp; systems.
-        </h1>
+        <p class="rail-meta mono" id="localMeta">Kolkata, IN &middot; --:-- IST</p>
+      </div>
+    </aside>
 
-        <p class="hero-lead">
-          Fullstack Developer at <strong>InterraIT</strong> working across
-          <strong>.NET</strong>, <strong>Java</strong>, and <strong>TypeScript</strong> —
-          with a soft spot for decentralized identity, dependable pipelines, and quiet
-          infrastructure that just stays up.
+    <!-- Main scrollable directory -->
+    <main class="content" id="content">
+      <!-- 01 / PROJECTS -->
+      <section id="projects" class="block">
+        <div class="block-head">
+          <div class="block-title-row">
+            <span class="num mono">01</span>
+            <h2>Projects</h2>
+            <span class="repo-meta mono"><span id="repoCount">19</span> public repos</span>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter active" data-filter="all">All</button>
+            <button type="button" class="filter" data-filter="identity">Identity</button>
+            <button type="button" class="filter" data-filter="systems">Systems</button>
+            <button type="button" class="filter" data-filter="web">Web</button>
+          </div>
+        </div>
+
+        <div class="proj-list" id="projectList">
+          <article class="proj-item" data-category="identity">
+            <button class="proj-trigger" type="button" aria-expanded="false" aria-controls="panel-did">
+              <span class="proj-year mono">2025</span>
+              <span class="proj-main">
+                <span class="proj-title">DID &amp; Verifiable Credentials</span>
+                <span class="proj-desc">Containerized digital identity stack covering credential issuance, wallets, and OIDC auth.</span>
+              </span>
+              <span class="proj-stack mono">Java / TS / Docker</span>
+              <span class="proj-toggle mono" aria-hidden="true">+</span>
+            </button>
+            <div class="proj-panel" id="panel-did" role="region" aria-label="DID and Verifiable Credentials details">
+              <div class="proj-panel-inner">
+                <p>Hands-on work exploring standards-based digital identity without relying on closed silos. Built around repeatable Docker Compose stacks for issuer, wallet, and login flows.</p>
+                <ul>
+                  <li>Worked across open-source components including Inji Certify, Inji Web, and Mimoto.</li>
+                  <li>Set up an eSignet Docker Compose lab and built a digital credential plugin.</li>
+                </ul>
+                <div class="proj-links mono">
+                  <a href="https://github.com/som-bee/DID" target="_blank" rel="noopener">DID &#8599;</a>
+                  <a href="https://github.com/som-bee/esignet-docker-compose" target="_blank" rel="noopener">esignet-docker-compose &#8599;</a>
+                  <a href="https://github.com/som-bee/digital-credential-plugin" target="_blank" rel="noopener">digital-credential-plugin &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-item" data-category="systems">
+            <button class="proj-trigger" type="button" aria-expanded="false" aria-controls="panel-infra">
+              <span class="proj-year mono">2026</span>
+              <span class="proj-main">
+                <span class="proj-title">Self-Hosted ARM Setup</span>
+                <span class="proj-desc">Multi-node Linux setup running over an encrypted mesh VPN with zero open router ports.</span>
+              </span>
+              <span class="proj-stack mono">Linux / Docker</span>
+              <span class="proj-toggle mono" aria-hidden="true">+</span>
+            </button>
+            <div class="proj-panel" id="panel-infra" role="region" aria-label="Self-Hosted ARM Setup details">
+              <div class="proj-panel-inner">
+                <p>Personal services running on low-power ARM hardware with private-by-default networking, automated updates, and off-node backups.</p>
+                <ul>
+                  <li>Declarative Docker Compose stacks with bounded log rotation and resource checks.</li>
+                  <li>Private mesh networking, selective HTTPS ingress, and weekly cross-node config backups.</li>
+                </ul>
+                <div class="proj-links mono">
+                  <a href="https://github.com/som-bee" target="_blank" rel="noopener">GitHub &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-item" data-category="systems">
+            <button class="proj-trigger" type="button" aria-expanded="false" aria-controls="panel-kafka">
+              <span class="proj-year mono">2025</span>
+              <span class="proj-main">
+                <span class="proj-title">Multimodule POC with Kafka</span>
+                <span class="proj-desc">Decoupled event-streaming proof of concept showing clean boundaries between modules.</span>
+              </span>
+              <span class="proj-stack mono">Kafka / Architecture</span>
+              <span class="proj-toggle mono" aria-hidden="true">+</span>
+            </button>
+            <div class="proj-panel" id="panel-kafka" role="region" aria-label="Multimodule POC with Kafka details">
+              <div class="proj-panel-inner">
+                <p>Explores asynchronous producer and consumer separation so services can fail and scale independently instead of chaining blocking calls.</p>
+                <ul>
+                  <li>Independent modules communicating via explicit Kafka topic contracts.</li>
+                  <li>Focused on isolation, readability, and straightforward local testing.</li>
+                </ul>
+                <div class="proj-links mono">
+                  <a href="https://github.com/som-bee/multimodule-poc-with-kafka" target="_blank" rel="noopener">multimodule-poc-with-kafka &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-item" data-category="web">
+            <button class="proj-trigger" type="button" aria-expanded="false" aria-controls="panel-tgm">
+              <span class="proj-year mono">2024&ndash;25</span>
+              <span class="proj-main">
+                <span class="proj-title">Tarakeshwar Green Mates</span>
+                <span class="proj-desc">Website and member portal for a local environmental and biodiversity group.</span>
+              </span>
+              <span class="proj-stack mono">TypeScript / Web</span>
+              <span class="proj-toggle mono" aria-hidden="true">+</span>
+            </button>
+            <div class="proj-panel" id="panel-tgm" role="region" aria-label="Tarakeshwar Green Mates details">
+              <div class="proj-panel-inner">
+                <p>Gives community conservation volunteers a practical site to share events, coordinate work, and support People's Biodiversity Register documentation.</p>
+                <ul>
+                  <li>Built and maintained both the public website and member portal repositories.</li>
+                </ul>
+                <div class="proj-links mono">
+                  <a href="https://github.com/som-bee/green-mates-portal" target="_blank" rel="noopener">green-mates-portal &#8599;</a>
+                  <a href="https://github.com/som-bee/tgm-web" target="_blank" rel="noopener">tgm-web &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-item" data-category="identity">
+            <button class="proj-trigger" type="button" aria-expanded="false" aria-controls="panel-cheque">
+              <span class="proj-year mono">2023</span>
+              <span class="proj-main">
+                <span class="proj-title">Banking Cheque Validation</span>
+                <span class="proj-desc">Transform-domain steganography and digital signatures for detecting tampered cheques.</span>
+              </span>
+              <span class="proj-stack mono">Java / Crypto</span>
+              <span class="proj-toggle mono" aria-hidden="true">+</span>
+            </button>
+            <div class="proj-panel" id="panel-cheque" role="region" aria-label="Banking Cheque Validation details">
+              <div class="proj-panel-inner">
+                <p>Final-year B.Tech project adding a verification layer to scanned banking cheques so post-issuance edits can be flagged reliably.</p>
+                <ul>
+                  <li>Embedded verification metadata using transform-domain image steganography.</li>
+                  <li>Paired with digital signature checks and companion LSB steganography experiments.</li>
+                </ul>
+                <div class="proj-links mono">
+                  <a href="https://github.com/som-bee/image-validation-with-transform-domain-steganography" target="_blank" rel="noopener">image-validation &#8599;</a>
+                  <a href="https://github.com/som-bee/digital-signature-algorithms" target="_blank" rel="noopener">digital-signature-algorithms &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-item" data-category="systems">
+            <button class="proj-trigger" type="button" aria-expanded="false" aria-controls="panel-ftp">
+              <span class="proj-year mono">2023</span>
+              <span class="proj-main">
+                <span class="proj-title">SQL &rarr; CSV &rarr; FTP Pipeline</span>
+                <span class="proj-desc">.NET utility that pulls database records, writes CSV exports, and uploads them via FTP.</span>
+              </span>
+              <span class="proj-stack mono">C# / .NET / SQL</span>
+              <span class="proj-toggle mono" aria-hidden="true">+</span>
+            </button>
+            <div class="proj-panel" id="panel-ftp" role="region" aria-label="SQL to CSV to FTP Pipeline details">
+              <div class="proj-panel-inner">
+                <p>Replaced manual recurring database exports and uploads with a single repeatable utility suited for scheduled execution.</p>
+                <div class="proj-links mono">
+                  <a href="https://github.com/som-bee/Data-Retrieval-Transfer-SQL-CSV-FTP" target="_blank" rel="noopener">Data-Retrieval-Transfer-SQL-CSV-FTP &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02 / BACKGROUND -->
+      <section id="background" class="block">
+        <div class="block-head">
+          <div class="block-title-row">
+            <span class="num mono">02</span>
+            <h2>Background</h2>
+          </div>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <div class="row-key mono">2023 &ndash; Now</div>
+            <div class="row-val">
+              <h3>Fullstack .NET Developer</h3>
+              <p>Building and maintaining web applications with ASP.NET MVC, ASP.NET Web API, C#, Episerver / Optimizely CMS, and SQL Server, including a video content management platform.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-key mono">Community</div>
+            <div class="row-val">
+              <h3>Project Coordinator &middot; Tarakeshwar Green Mates</h3>
+              <p>Coordinating People's Biodiversity Register documentation, local ecology and wildlife programs, and maintaining the group's web tools.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-key mono">Internship</div>
+            <div class="row-val">
+              <h3>National Informatics Centre (MeitY)</h3>
+              <p>Built an Ethereum smart-contract prototype for supply chain provenance and state tracking.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-key mono">Internship</div>
+            <div class="row-val">
+              <h3>Steel Authority of India Ltd.</h3>
+              <p>Worked on an internal reverse mentoring web application for sharing knowledge across teams.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-key mono">2019 &ndash; 2023</div>
+            <div class="row-val">
+              <h3>B.Tech, Computer Science &amp; Engineering</h3>
+              <p>9.64 CGPA. Final-year project focused on cheque tamper detection using steganography and digital signatures.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / STACK -->
+      <section id="stack" class="block">
+        <div class="block-head">
+          <div class="block-title-row">
+            <span class="num mono">03</span>
+            <h2>Stack &amp; Interests</h2>
+          </div>
+        </div>
+
+        <dl class="spec">
+          <div class="spec-row">
+            <dt class="mono">Languages</dt>
+            <dd>C#, Java, TypeScript, JavaScript, Python, SQL, C</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="mono">Web &amp; CMS</dt>
+            <dd>ASP.NET MVC, ASP.NET Web API, React, Optimizely (Episerver) CMS</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="mono">Data &amp; Messaging</dt>
+            <dd>SQL Server, PostgreSQL, MySQL, MongoDB, Apache Kafka</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="mono">Infra</dt>
+            <dd>Linux, Docker, Mesh VPN, Zero-Trust Tunnels, Git, CI/CD</dd>
+          </div>
+          <div class="spec-row">
+            <dt class="mono">Offline</dt>
+            <dd>Trekking, cycling, swimming, music, and local biodiversity work.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 04 / CONTACT -->
+      <section id="contact" class="block block-last">
+        <div class="block-head">
+          <div class="block-title-row">
+            <span class="num mono">04</span>
+            <h2>Contact</h2>
+          </div>
+        </div>
+
+        <p class="contact-note">
+          Happy to talk about backend engineering, identity systems, or side projects.
         </p>
 
-        <div class="hero-cta">
-          <a href="#work" class="btn btn-accent">Selected Work <span aria-hidden="true">&darr;</span></a>
-          <button type="button" class="btn btn-outline copy-email" data-email="somnathbera.official@gmail.com">
-            <span>Copy Email</span>
-          </button>
-          <a href="https://github.com/som-bee" target="_blank" rel="noopener" class="text-link mono">GitHub &#8599;</a>
-          <a href="https://www.linkedin.com/in/somnath02/" target="_blank" rel="noopener" class="text-link mono">LinkedIn &#8599;</a>
-        </div>
-      </div>
-
-      <!-- Bespoke interactive compass / orbital emblem -->
-      <div class="hero-right" aria-hidden="true">
-        <div class="emblem-wrap" id="emblemWrap">
-          <svg class="emblem" viewBox="0 0 360 360">
-            <defs>
-              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#52b788" stop-opacity="0.28"/>
-                <stop offset="65%" stop-color="#d97745" stop-opacity="0.06"/>
-                <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="180" cy="180" r="158" fill="url(#coreGlow)"/>
-            <g class="ring ring-outer" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" opacity="0.45">
-              <circle cx="180" cy="180" r="146" fill="none"/>
-            </g>
-            <g class="ring ring-mid" stroke="currentColor" stroke-width="1" opacity="0.3">
-              <circle cx="180" cy="180" r="108" fill="none"/>
-              <circle cx="180" cy="72" r="5" fill="#d97745" stroke="none"/>
-              <circle cx="288" cy="180" r="4" fill="#52b788" stroke="none"/>
-            </g>
-            <g class="ring ring-inner" stroke="currentColor" stroke-width="1" stroke-dasharray="14 8" opacity="0.5">
-              <circle cx="180" cy="180" r="70" fill="none"/>
-            </g>
-            <line x1="180" y1="22" x2="180" y2="338" stroke="currentColor" stroke-width="0.7" opacity="0.18"/>
-            <line x1="22" y1="180" x2="338" y2="180" stroke="currentColor" stroke-width="0.7" opacity="0.18"/>
-            <circle cx="180" cy="180" r="32" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="1.2"/>
-            <text x="180" y="183" text-anchor="middle" dominant-baseline="middle" class="emblem-mono">SB</text>
-            <text x="180" y="15" text-anchor="middle" class="emblem-label">IDENTITY</text>
-            <text x="180" y="352" text-anchor="middle" class="emblem-label">ECOLOGY</text>
-            <text x="18" y="172" text-anchor="start" class="emblem-label">WEB</text>
-            <text x="342" y="172" text-anchor="end" class="emblem-label">INFRA</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- SIGNAL LEDGER STRIP -->
-    <section class="shell signals reveal" aria-label="Snapshot">
-      <div class="signal-item">
-        <span class="signal-k mono">Current Role</span>
-        <span class="signal-v">.NET Developer, InterraIT</span>
-      </div>
-      <div class="signal-item">
-        <span class="signal-k mono">Education</span>
-        <span class="signal-v">B.Tech CSE &middot; 9.64 CGPA</span>
-      </div>
-      <div class="signal-item">
-        <span class="signal-k mono">Open Source</span>
-        <span class="signal-v"><span id="repoCount">19</span> public repositories</span>
-      </div>
-      <div class="signal-item">
-        <span class="signal-k mono">Community</span>
-        <span class="signal-v">Tarakeshwar Green Mates</span>
-      </div>
-    </section>
-
-    <!-- SELECTED WORK -->
-    <section id="work" class="section shell reveal">
-      <div class="section-header">
-        <div>
-          <span class="section-index mono">01 &mdash; Selected Work</span>
-          <h2>Systems shipped &amp; explored.</h2>
+        <div class="contact-row">
+          <a class="email-link" href="mailto:somnathbera.official@gmail.com">somnathbera.official@gmail.com</a>
+          <button type="button" class="copy-pill mono copy-btn" data-email="somnathbera.official@gmail.com">Copy</button>
         </div>
 
-        <div class="work-controls">
-          <div class="filter-tabs" role="group" aria-label="Filter projects">
-            <button class="filter-tab active" type="button" data-filter="all">All</button>
-            <button class="filter-tab" type="button" data-filter="identity">Identity &amp; Security</button>
-            <button class="filter-tab" type="button" data-filter="systems">Systems</button>
-            <button class="filter-tab" type="button" data-filter="web">Web</button>
-          </div>
-          <div class="view-switch" role="group" aria-label="Switch layout">
-            <button class="view-btn active" type="button" data-view="grid" aria-label="Gallery view" title="Gallery view">Grid</button>
-            <button class="view-btn" type="button" data-view="list" aria-label="Index view" title="Index view">Index</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="projects-container view-grid" id="projectsContainer">
-        <article class="project-card" data-category="identity" data-project="did-suite" tabindex="0" role="button" aria-label="Open case study: DID and Verifiable Credentials Suite">
-          <div class="project-head mono">
-            <span>01 / Identity &amp; Security</span>
-            <span>2025</span>
-          </div>
-          <h3>DID &amp; Verifiable Credentials Suite</h3>
-          <p>Containerized digital identity exploration spanning issuance, wallet mediation, and OIDC-based authentication workflows.</p>
-          <div class="tag-row mono">
-            <span>Java</span><span>TypeScript</span><span>Docker</span><span>DID</span>
-          </div>
-          <div class="project-foot mono">
-            <span>Read dossier &rarr;</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="systems" data-project="arm-homelab" tabindex="0" role="button" aria-label="Open case study: Self-Hosted ARM Infrastructure">
-          <div class="project-head mono">
-            <span>02 / Systems &amp; DevOps</span>
-            <span>2026</span>
-          </div>
-          <h3>Self-Hosted ARM Infrastructure</h3>
-          <p>Declarative multi-node Linux setup with encrypted mesh networking, zero-trust HTTPS ingress, DNS filtering, and cross-node backups.</p>
-          <div class="tag-row mono">
-            <span>Linux</span><span>Docker</span><span>Mesh VPN</span><span>Zero Trust</span>
-          </div>
-          <div class="project-foot mono">
-            <span>Read dossier &rarr;</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="systems" data-project="kafka-poc" tabindex="0" role="button" aria-label="Open case study: Multimodule Event Pipeline with Kafka">
-          <div class="project-head mono">
-            <span>03 / Systems</span>
-            <span>2025</span>
-          </div>
-          <h3>Multimodule POC with Kafka</h3>
-          <p>Decoupled multi-module proof of concept demonstrating asynchronous event streaming and clean service boundaries.</p>
-          <div class="tag-row mono">
-            <span>Kafka</span><span>Architecture</span><span>POC</span>
-          </div>
-          <div class="project-foot mono">
-            <span>Read dossier &rarr;</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="web" data-project="green-mates" tabindex="0" role="button" aria-label="Open case study: Tarakeshwar Green Mates Portal">
-          <div class="project-head mono">
-            <span>04 / Web &amp; Community</span>
-            <span>2024&ndash;2025</span>
-          </div>
-          <h3>Tarakeshwar Green Mates Portal</h3>
-          <p>Public website and member portal supporting People's Biodiversity Register documentation and environmental awareness programs.</p>
-          <div class="tag-row mono">
-            <span>TypeScript</span><span>Web</span><span>Community</span>
-          </div>
-          <div class="project-foot mono">
-            <span>Read dossier &rarr;</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="identity" data-project="cheque-validation" tabindex="0" role="button" aria-label="Open case study: Multi-Layer Cheque Validation">
-          <div class="project-head mono">
-            <span>05 / Security Research</span>
-            <span>2023</span>
-          </div>
-          <h3>Banking Cheque Validation</h3>
-          <p>Final-year project combining transform-domain image steganography and digital signatures for multi-layer tamper detection.</p>
-          <div class="tag-row mono">
-            <span>Java</span><span>Steganography</span><span>Crypto</span>
-          </div>
-          <div class="project-foot mono">
-            <span>Read dossier &rarr;</span>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="systems" data-project="sql-csv-ftp" tabindex="0" role="button" aria-label="Open case study: SQL to CSV to FTP Pipeline">
-          <div class="project-head mono">
-            <span>06 / Automation</span>
-            <span>2023</span>
-          </div>
-          <h3>SQL &rarr; CSV &rarr; FTP Pipeline</h3>
-          <p>Automated .NET utility that extracts relational datasets, serializes structured CSV exports, and delivers them reliably over FTP.</p>
-          <div class="tag-row mono">
-            <span>C#</span><span>.NET</span><span>SQL</span><span>FTP</span>
-          </div>
-          <div class="project-foot mono">
-            <span>Read dossier &rarr;</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section shell reveal">
-      <div class="section-header">
-        <div>
-          <span class="section-index mono">02 &mdash; Experience</span>
-          <h2>The trail so far.</h2>
-        </div>
-      </div>
-
-      <div class="ledger">
-        <div class="ledger-row">
-          <div class="ledger-time mono">
-            <span>07/2023 &ndash; Present</span>
-            <span class="muted">Kolkata, IN</span>
-          </div>
-          <div class="ledger-body">
-            <h3>.NET Developer <span class="org">&middot; InterraIT</span></h3>
-            <p>Designing and maintaining enterprise web applications across ASP.NET MVC, ASP.NET Web API, C#, Episerver / Optimizely CMS, and SQL Server — including a Video Content Management platform built end to end.</p>
-          </div>
-        </div>
-
-        <div class="ledger-row">
-          <div class="ledger-time mono">
-            <span>Project Intern</span>
-            <span class="muted">MeitY, India</span>
-          </div>
-          <div class="ledger-body">
-            <h3>National Informatics Centre <span class="org">&middot; NIC</span></h3>
-            <p>Built a smart-contract-based Supply Chain Management prototype on Ethereum, focusing on verifiable provenance and transparent state transitions.</p>
-          </div>
-        </div>
-
-        <div class="ledger-row">
-          <div class="ledger-time mono">
-            <span>Project Intern</span>
-            <span class="muted">India</span>
-          </div>
-          <div class="ledger-body">
-            <h3>Steel Authority of India Limited <span class="org">&middot; SAIL</span></h3>
-            <p>Contributed to an internal Reverse Mentoring System built to encourage structured knowledge exchange across generations of engineers.</p>
-          </div>
-        </div>
-
-        <div class="ledger-row">
-          <div class="ledger-time mono">
-            <span>Community Lead</span>
-            <span class="muted">Tarakeswar</span>
-          </div>
-          <div class="ledger-body">
-            <h3>Project Coordinator <span class="org">&middot; Tarakeshwar Green Mates</span></h3>
-            <p>Coordinating People's Biodiversity Register (PBR) efforts, hosting wildlife and ecology awareness programs, and shipping the group's digital presence.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CRAFT & FIELD NOTES -->
-    <section id="craft" class="section shell reveal">
-      <div class="section-header">
-        <div>
-          <span class="section-index mono">03 &mdash; Craft &amp; Field Notes</span>
-          <h2>Tools I reach for &amp; life beyond the keyboard.</h2>
-        </div>
-      </div>
-
-      <div class="craft-grid">
-        <div class="craft-card stack-card">
-          <h3 class="craft-title">Engineering Toolkit</h3>
-          <div class="stack-row">
-            <span class="mono stack-label">Languages</span>
-            <span class="stack-val">C#, Java, TypeScript, JavaScript, Python, SQL, C</span>
-          </div>
-          <div class="stack-row">
-            <span class="mono stack-label">Frameworks</span>
-            <span class="stack-val">ASP.NET MVC &amp; Web API, React, Episerver / Optimizely CMS</span>
-          </div>
-          <div class="stack-row">
-            <span class="mono stack-label">Data &amp; Messaging</span>
-            <span class="stack-val">SQL Server, PostgreSQL, MySQL, MongoDB, Apache Kafka</span>
-          </div>
-          <div class="stack-row">
-            <span class="mono stack-label">Operations</span>
-            <span class="stack-val">Docker, Linux, Zero-Trust Tunnels, Mesh VPN, Git, CI/CD</span>
-          </div>
-          <div class="stack-row">
-            <span class="mono stack-label">Education</span>
-            <span class="stack-val">B.Tech, Computer Science &amp; Engineering &mdash; 9.64 CGPA</span>
-          </div>
-        </div>
-
-        <div class="craft-card notes-card">
-          <h3 class="craft-title">Field Notes</h3>
-          <div class="note-item">
-            <span class="note-num mono">i.</span>
-            <div>
-              <strong>Boring reliability wins.</strong>
-              <p>Declarative configs, automated off-site backups, and private-by-default networking beat clever one-offs every time.</p>
-            </div>
-          </div>
-          <div class="note-item">
-            <span class="note-num mono">ii.</span>
-            <div>
-              <strong>Outdoors resets the mind.</strong>
-              <p>Away from screens you'll usually find me trekking, cycling, swimming, or listening to music.</p>
-            </div>
-          </div>
-          <div class="note-item">
-            <span class="note-num mono">iii.</span>
-            <div>
-              <strong>Ecology &amp; community matter.</strong>
-              <p>Local biodiversity work with Tarakeshwar Green Mates keeps technology grounded in real people and places.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- High-level architecture ribbon (clean & sanitized) -->
-      <div class="arch-strip mono" aria-label="High-level delivery flow">
-        <span class="arch-label">HOW I SHIP</span>
-        <span>Problem</span><span class="sep">&mdash;</span>
-        <span>Clean Contract</span><span class="sep">&mdash;</span>
-        <span>Containerized Build</span><span class="sep">&mdash;</span>
-        <span>Zero-Trust Edge</span>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section shell reveal">
-      <div class="contact-box">
-        <span class="section-index mono">04 &mdash; Contact</span>
-        <h2 class="contact-title">Let's build something <em>worth keeping.</em></h2>
-        <p class="contact-sub">
-          Open to conversations about full-stack engineering, identity systems, DevOps, or thoughtful collaborations.
-        </p>
-
-        <div class="contact-email-row">
-          <a class="email-big" href="mailto:somnathbera.official@gmail.com">somnathbera.official@gmail.com</a>
-          <button type="button" class="btn btn-accent copy-email" data-email="somnathbera.official@gmail.com">
-            <span>Copy</span>
-          </button>
-        </div>
-
-        <div class="social-links mono">
+        <div class="contact-socials mono">
           <a href="https://github.com/som-bee" target="_blank" rel="noopener">GitHub &#8599;</a>
           <a href="https://www.linkedin.com/in/somnath02/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
           <a href="https://www.instagram.com/somnath.bera_/" target="_blank" rel="noopener">Instagram &#8599;</a>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner mono">
-      <span>&copy; <span id="year"></span> Somnath Bera &middot; sombee.dev</span>
-      <span>Crafted in Kolkata &middot; Zero trackers</span>
-    </div>
-  </footer>
+      <footer class="footer mono">
+        <span>&copy; <span id="year"></span> Somnath Bera</span>
+        <span>sombee.dev &middot; No trackers</span>
+      </footer>
+    </main>
+  </div>
 
-  <!-- PROJECT DOSSIER DRAWER -->
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="drawer" id="projectDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-    <div class="drawer-top">
-      <span class="mono drawer-index" id="drawerIndex">01</span>
-      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close dossier">&times;</button>
-    </div>
-    <p class="mono drawer-meta" id="drawerMeta"></p>
-    <h2 class="drawer-title" id="drawerTitle"></h2>
-    <p class="drawer-summary" id="drawerSummary"></p>
-
-    <div class="drawer-block">
-      <span class="mono drawer-label">Focus &amp; Problem</span>
-      <p id="drawerProblem"></p>
-    </div>
-    <div class="drawer-block">
-      <span class="mono drawer-label">Approach &amp; Highlights</span>
-      <ul id="drawerHighlights"></ul>
-    </div>
-    <div class="drawer-block">
-      <span class="mono drawer-label">Stack</span>
-      <div class="tag-row mono" id="drawerTags"></div>
-    </div>
-    <div class="drawer-links" id="drawerLinks"></div>
-  </aside>
-
-  <!-- TOAST -->
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/app.js"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>
