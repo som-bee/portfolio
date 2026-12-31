@@ -375,6 +375,7 @@ button { font-family: inherit; color: inherit; }
   gap: 1rem;
 }
 
+.span-12 { grid-column: span 12; }
 .span-7 { grid-column: span 7; }
 .span-6 { grid-column: span 6; }
 .span-5 { grid-column: span 5; }
@@ -845,7 +846,7 @@ button { font-family: inherit; color: inherit; }
     grid-template-columns: 1fr;
     padding-top: 3rem;
   }
-  .span-7, .span-6, .span-5 {
+  .span-12, .span-7, .span-6, .span-5 {
     grid-column: span 6;
   }
   .cap-bento {
@@ -857,7 +858,7 @@ button { font-family: inherit; color: inherit; }
 @media (max-width: 680px) {
   .pill-links { display: none; }
   .pill-nav { gap: 1rem; }
-  .span-7, .span-6, .span-5 {
+  .span-12, .span-7, .span-6, .span-5 {
     grid-column: span 12;
   }
   .tl-row {

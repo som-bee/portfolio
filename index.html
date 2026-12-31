@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=6">
   <script>
     try {
       const saved = localStorage.getItem("sombee-theme-v5");
@@ -107,6 +107,7 @@
 
         <div class="seg-filter" role="group" aria-label="Filter projects">
           <button type="button" class="seg-btn active" data-filter="all">All</button>
+          <button type="button" class="seg-btn" data-filter="ai">AI</button>
           <button type="button" class="seg-btn" data-filter="identity">Identity</button>
           <button type="button" class="seg-btn" data-filter="systems">Systems</button>
           <button type="button" class="seg-btn" data-filter="web">Web</button>
@@ -114,6 +115,103 @@
       </div>
 
       <div class="bento-grid" id="bentoGrid">
+        <!-- 00 AI GATEWAY (span 7) -->
+        <article class="bento-card span-7" data-category="ai systems" data-project="ai-gateway" tabindex="0" role="button" aria-label="Open details for Zero-Trust AI Agent Gateway">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="bento-visual">
+            <svg viewBox="0 0 420 140" class="vis-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="edgeAi" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.14"/>
+                  <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0.14"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#edgeAi)" stroke-width="1.35">
+                <line x1="94" y1="70" x2="162" y2="70"/>
+                <path d="M258 60 C286 60, 294 34, 318 34"/>
+                <line x1="258" y1="70" x2="318" y2="70"/>
+                <path d="M258 80 C286 80, 294 106, 318 106"/>
+              </g>
+              <circle r="3.2" fill="var(--accent)">
+                <animateMotion dur="2.8s" repeatCount="indefinite" path="M94 70 L258 70 C286 70, 294 34, 318 34"/>
+              </circle>
+              <circle r="2.6" fill="var(--ink)" opacity="0.7">
+                <animateMotion dur="3.4s" begin="0.8s" repeatCount="indefinite" path="M94 70 L258 70 C286 70, 294 106, 318 106"/>
+              </circle>
+              <g class="vis-node">
+                <rect x="26" y="52" width="68" height="36" rx="8"/>
+                <text x="60" y="74" text-anchor="middle">AGENT</text>
+              </g>
+              <g class="vis-node vis-accent">
+                <rect x="162" y="46" width="96" height="48" rx="10"/>
+                <text x="210" y="67" text-anchor="middle">AI GATEWAY</text>
+                <text x="210" y="81" text-anchor="middle" opacity="0.7" style="font-size:8px">Ed25519 · PII · CB</text>
+              </g>
+              <g class="vis-node">
+                <rect x="318" y="18" width="76" height="30" rx="7"/>
+                <text x="356" y="37" text-anchor="middle">LLM API</text>
+              </g>
+              <g class="vis-node">
+                <rect x="318" y="55" width="76" height="30" rx="7"/>
+                <text x="356" y="74" text-anchor="middle">VALKEY</text>
+              </g>
+              <g class="vis-node">
+                <rect x="318" y="92" width="76" height="30" rx="7"/>
+                <text x="356" y="111" text-anchor="middle">AUDIT DB</text>
+              </g>
+            </svg>
+          </div>
+          <div class="bento-body">
+            <div class="bento-meta mono"><span>AI &amp; Systems &middot; Featured</span><span>2026</span></div>
+            <h3>Zero-Trust AI Agent Gateway</h3>
+            <p>OpenAI-compatible proxy with Ed25519 scoped agent tokens, tool authorization, PII redaction, Valkey Lua rate limits, semantic caching, SSE TTFT, and hash-chained audit logs.</p>
+            <div class="bento-foot">
+              <div class="chips mono"><span>TypeScript</span><span>PostgreSQL</span><span>Valkey</span><span>Ed25519</span></div>
+              <span class="arrow mono">Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 ARM INFRA (span 5) -->
+        <article class="bento-card span-5" data-category="systems" data-project="arm-homelab" tabindex="0" role="button" aria-label="Open details for Self-Hosted ARM Infrastructure">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="bento-visual">
+            <svg viewBox="0 0 300 140" class="vis-svg" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2">
+                <circle cx="150" cy="70" r="46" stroke-dasharray="3 4"/>
+                <line x1="62" y1="70" x2="122" y2="70"/>
+                <line x1="178" y1="70" x2="238" y2="70"/>
+                <line x1="150" y1="24" x2="150" y2="48"/>
+                <line x1="150" y1="92" x2="150" y2="116"/>
+              </g>
+              <g class="vis-node">
+                <rect x="26" y="54" width="52" height="32" rx="7"/>
+                <text x="52" y="74" text-anchor="middle">EDGE</text>
+              </g>
+              <g class="vis-node vis-accent">
+                <rect x="116" y="50" width="68" height="40" rx="10"/>
+                <text x="150" y="74" text-anchor="middle">MESH</text>
+              </g>
+              <g class="vis-node">
+                <rect x="222" y="54" width="56" height="32" rx="7"/>
+                <text x="250" y="74" text-anchor="middle">NODES</text>
+              </g>
+              <circle cx="150" cy="22" r="4" fill="var(--accent)"/>
+              <circle cx="150" cy="118" r="4" fill="currentColor" opacity="0.45"/>
+            </svg>
+          </div>
+          <div class="bento-body">
+            <div class="bento-meta mono"><span>Systems</span><span>2026</span></div>
+            <h3>Self-Hosted ARM Setup</h3>
+            <p>Multi-node Linux environment with encrypted mesh networking, zero open router ports, and off-node backups.</p>
+            <div class="bento-foot">
+              <div class="chips mono"><span>Linux</span><span>Docker</span><span>Zero Trust</span></div>
+              <span class="arrow mono">Details &rarr;</span>
+            </div>
+          </div>
+        </article>
+
         <!-- 01 DID (span 7) -->
         <article class="bento-card span-7" data-category="identity" data-project="did-suite" tabindex="0" role="button" aria-label="Open details for DID and Verifiable Credentials">
           <div class="card-spotlight" aria-hidden="true"></div>
@@ -163,45 +261,6 @@
             <p>Containerized digital identity stack covering credential issuance, wallet mediation, and standards-based OIDC authentication.</p>
             <div class="bento-foot">
               <div class="chips mono"><span>Java</span><span>TypeScript</span><span>Docker</span><span>DID</span></div>
-              <span class="arrow mono">Details &rarr;</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 02 ARM INFRA (span 5) -->
-        <article class="bento-card span-5" data-category="systems" data-project="arm-homelab" tabindex="0" role="button" aria-label="Open details for Self-Hosted ARM Infrastructure">
-          <div class="card-spotlight" aria-hidden="true"></div>
-          <div class="bento-visual">
-            <svg viewBox="0 0 300 140" class="vis-svg" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2">
-                <circle cx="150" cy="70" r="46" stroke-dasharray="3 4"/>
-                <line x1="62" y1="70" x2="122" y2="70"/>
-                <line x1="178" y1="70" x2="238" y2="70"/>
-                <line x1="150" y1="24" x2="150" y2="48"/>
-                <line x1="150" y1="92" x2="150" y2="116"/>
-              </g>
-              <g class="vis-node">
-                <rect x="26" y="54" width="52" height="32" rx="7"/>
-                <text x="52" y="74" text-anchor="middle">EDGE</text>
-              </g>
-              <g class="vis-node vis-accent">
-                <rect x="116" y="50" width="68" height="40" rx="10"/>
-                <text x="150" y="74" text-anchor="middle">MESH</text>
-              </g>
-              <g class="vis-node">
-                <rect x="222" y="54" width="56" height="32" rx="7"/>
-                <text x="250" y="74" text-anchor="middle">NODES</text>
-              </g>
-              <circle cx="150" cy="22" r="4" fill="var(--accent)"/>
-              <circle cx="150" cy="118" r="4" fill="currentColor" opacity="0.45"/>
-            </svg>
-          </div>
-          <div class="bento-body">
-            <div class="bento-meta mono"><span>Systems</span><span>2026</span></div>
-            <h3>Self-Hosted ARM Setup</h3>
-            <p>Multi-node Linux environment with encrypted mesh networking, zero open router ports, and off-node backups.</p>
-            <div class="bento-foot">
-              <div class="chips mono"><span>Linux</span><span>Docker</span><span>Zero Trust</span></div>
               <span class="arrow mono">Details &rarr;</span>
             </div>
           </div>
@@ -268,8 +327,8 @@
           </div>
         </article>
 
-        <!-- 05 CHEQUE (span 6) -->
-        <article class="bento-card span-6" data-category="identity" data-project="cheque-validation" tabindex="0" role="button" aria-label="Open details for Banking Cheque Validation">
+        <!-- 05 CHEQUE (span 5) -->
+        <article class="bento-card span-5" data-category="identity" data-project="cheque-validation" tabindex="0" role="button" aria-label="Open details for Banking Cheque Validation">
           <div class="card-spotlight" aria-hidden="true"></div>
           <div class="bento-visual">
             <svg viewBox="0 0 340 120" class="vis-svg" aria-hidden="true">
@@ -311,8 +370,8 @@
           </div>
         </article>
 
-        <!-- 06 SQL CSV FTP (span 6) -->
-        <article class="bento-card span-6" data-category="systems" data-project="sql-csv-ftp" tabindex="0" role="button" aria-label="Open details for SQL to CSV to FTP Pipeline">
+        <!-- 06 SQL CSV FTP (span 12) -->
+        <article class="bento-card span-12" data-category="systems" data-project="sql-csv-ftp" tabindex="0" role="button" aria-label="Open details for SQL to CSV to FTP Pipeline">
           <div class="card-spotlight" aria-hidden="true"></div>
           <div class="bento-visual">
             <svg viewBox="0 0 340 120" class="vis-svg" aria-hidden="true">
@@ -502,6 +561,6 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/app.js?v=5"></script>
+  <script src="/app.js?v=6"></script>
 </body>
 </html>

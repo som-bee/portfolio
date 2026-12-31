@@ -1,5 +1,22 @@
 (() => {
   const PROJECTS = {
+    "ai-gateway": {
+      meta: "AI & Systems · Featured · 2026",
+      title: "Zero-Trust AI Agent Gateway",
+      summary: "Drop-in OpenAI-compatible proxy that treats AI agents as untrusted principals with cryptographic identity, tool policies, pre-egress PII protection, and tamper-evident auditing.",
+      context: "Sharing raw provider API keys across autonomous scripts and agents creates huge blast radius, zero cost attribution, and no defense against prompt-induced tool abuse or silent log tampering.",
+      highlights: [
+        "Issues short-lived Ed25519 (EdDSA) scoped JWTs with /.well-known/jwks.json discovery, per-tool 403 authorization, anti-escalation scope narrowing, and instant jti revocation via Valkey pub/sub.",
+        "Distributed PostgreSQL 16 + Valkey 8 stack (~93.5 MiB idle RAM on Raspberry Pi 4): atomic Lua token-bucket rate limits, exact + semantic response cache (0.9529 cosine similarity), and circuit-breaker failover across Gemini, OpenAI, and Ollama.",
+        "Native upstream SSE pass-through measuring live TTFT (639 ms on gemini-2.5-flash) and verified k6 load test: 1,528 reqs at 61.1 req/s, 0% errors, and all 1,531 advisory-locked SHA-256 + Ed25519 audit links intact at 50 concurrent VUs."
+      ],
+      tags: ["TypeScript", "Fastify", "PostgreSQL", "Valkey", "Ed25519", "Docker", "k6"],
+      links: [
+        { label: "Live Gateway", href: "https://ai.sombee.dev" },
+        { label: "GitHub Repo", href: "https://github.com/som-bee/ai-gateway" },
+        { label: "Architecture Docs", href: "https://github.com/som-bee/ai-gateway/blob/main/docs/architecture.md" }
+      ]
+    },
     "did-suite": {
       meta: "Identity & Security · 2025",
       title: "DID & Verifiable Credentials Suite",
@@ -307,7 +324,8 @@
       const f = btn.getAttribute("data-filter");
       document.querySelectorAll(".seg-filter:not(.cap-tabs) .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
       cards.forEach((card) => {
-        const show = f === "all" || card.getAttribute("data-category") === f;
+        const cats = (card.getAttribute("data-category") || "").split(/\s+/);
+        const show = f === "all" || cats.includes(f);
         card.classList.toggle("hidden", !show);
       });
     });
