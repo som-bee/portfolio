@@ -19,7 +19,7 @@
     },
     "green-mates-field": {
       meta: "AI & Web · Featured · 2026",
-      title: "Green Mates Field (PBR PWA)",
+      title: "Aranya — Biodiversity Field PWA",
       summary: "Offline-first Progressive Web App for field biodiversity documentation with direct Cloudflare R2 uploads, managed PostGIS spatial storage, real-time SSE updates, and human-in-the-loop AI species triage.",
       context: "Field volunteers in low-signal wetlands and woodlands need fast offline capture, accurate EXIF location tracking, conservation-safe GPS fuzzing, and reliable AI assistance without exposing raw LLM keys or losing data.",
       highlights: [
