@@ -23,14 +23,15 @@
       summary: "Offline-first Progressive Web App for field biodiversity documentation with direct Cloudflare R2 uploads, managed PostGIS spatial storage, real-time SSE updates, and human-in-the-loop AI species triage.",
       context: "Field volunteers in low-signal wetlands and woodlands need fast offline capture, accurate EXIF location tracking, conservation-safe GPS fuzzing, and reliable AI assistance without exposing raw LLM keys or losing data.",
       highlights: [
-        "Offline-first capture pipeline: on-device JPEG EXIF GPS/date extraction, WebP compression, IndexedDB queue + cached Bengali/English species guide, direct presigned Cloudflare R2 uploads, and PostgreSQL FOR UPDATE SKIP LOCKED worker jobs.",
-        "Real-time Postgres LISTEN/NOTIFY → SSE event stream, perceptual dHash duplicate flagging, pinch-zoom review lightbox, AI Top-1 accuracy & confusion-pair eval dashboard, and role-safe hard deletion with full R2 cleanup.",
-        "Powered by managed Aiven PostgreSQL 18.7 + PostGIS 3.6.4 (strict CA TLS, conservation grid fuzzing for NT/VU/EN/CR species) and calls the Zero-Trust AI Agent Gateway using a scoped Ed25519 token."
+        "Field Archive Dark & Herbarium Light dual-theme UI featuring the custom Wetland Crest SVG mark and Tiro Bangla (অরণ্য) + Fraunces editorial typography, modular React views, symmetric mobile shutter dock, and zero-cache service worker rollout headers.",
+        "Offline-first capture pipeline: on-device JPEG EXIF GPS/date extraction, WebP compression, IndexedDB v2 queue + cached Bengali/English species guide, direct presigned Cloudflare R2 uploads, and PostgreSQL FOR UPDATE SKIP LOCKED worker jobs.",
+        "Real-time Postgres LISTEN/NOTIFY → SSE event stream, perceptual dHash duplicate flagging (Hamming ≤ 12 catches handheld re-shots), pinch-zoom review lightbox, AI Top-1 accuracy & confusion-pair eval dashboard, strict CA TLS Aiven PostGIS 3.6.4, and role-safe hard deletion with full R2 cleanup."
       ],
       tags: ["TypeScript", "React", "PostGIS", "Cloudflare R2", "SSE", "PWA", "AI Vision"],
       links: [
         { label: "Live App", href: "https://aranya.greenmates.org" },
-        { label: "GitHub Repo", href: "https://github.com/som-bee/green-mates-field" }
+        { label: "GitHub Repo", href: "https://github.com/som-bee/green-mates-field" },
+        { label: "Architecture Docs", href: "https://github.com/som-bee/green-mates-field/blob/main/docs/architecture.md" }
       ]
     },
     "did-suite": {

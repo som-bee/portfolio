@@ -178,24 +178,27 @@
           <div class="card-spotlight" aria-hidden="true"></div>
           <div class="bento-visual">
             <svg viewBox="0 0 300 140" class="vis-svg" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1">
-                <circle cx="150" cy="70" r="52" stroke-dasharray="3 5"/>
-                <circle cx="150" cy="70" r="32"/>
-                <line x1="150" y1="18" x2="150" y2="122" stroke-opacity="0.1"/>
-                <line x1="70" y1="70" x2="230" y2="70" stroke-opacity="0.1"/>
+              <g fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
+                <circle cx="150" cy="70" r="54" stroke-dasharray="3 5"/>
+                <line x1="68" y1="70" x2="232" y2="70" stroke-opacity="0.09"/>
               </g>
-              <path d="M150 28 C178 46 178 94 150 112 C122 94 122 46 150 28 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
-              <circle cx="150" cy="68" r="5" fill="var(--accent)"/>
-              <circle cx="192" cy="48" r="3.5" fill="var(--accent)" opacity="0.75"/>
-              <circle cx="108" cy="88" r="3.5" fill="currentColor" opacity="0.5"/>
-              <line x1="150" y1="68" x2="192" y2="48" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
-              <line x1="150" y1="68" x2="108" y2="88" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+              <g transform="translate(114, 34) scale(1.5)" fill="none">
+                <path d="M9.6 29.8 A16.4 16.4 0 1 1 38.4 29.8" stroke="currentColor" stroke-opacity="0.82" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M8.8 34.4 Q16.4 31.8 24 34.4 T39.2 34.4" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M24 31.2 C24 21.4 29.6 15.6 34.8 15 C34 22.2 29.6 27.8 24 31.2 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 31.2 C23.2 23.2 18.8 17.8 13.8 17.2 C14.3 23.8 18.4 28.4 24 31.2 Z" stroke="currentColor" stroke-opacity="0.82" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="12.6" r="2.2" fill="#d8a15d"/>
+              </g>
+              <circle cx="206" cy="48" r="3" fill="var(--accent)" opacity="0.75"/>
+              <circle cx="94" cy="92" r="3" fill="currentColor" opacity="0.45"/>
+              <line x1="176" y1="62" x2="206" y2="48" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+              <line x1="124" y1="78" x2="94" y2="92" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.38"/>
             </svg>
           </div>
           <div class="bento-body">
             <div class="bento-meta mono"><span>AI &amp; Web &middot; Featured</span><span>2026</span></div>
             <h3>Aranya</h3>
-            <p>Offline-first biodiversity PWA with EXIF GPS extraction, Cloudflare R2 uploads, PostGIS spiderfy map, SSE live updates, dHash dedupe, and AI eval telemetry.</p>
+            <p>Offline-first biodiversity PWA in Field Archive Dark &amp; Herbarium Light with EXIF GPS, R2 uploads, spiderfy map, SSE live stream, dHash dedupe, and AI eval telemetry.</p>
             <div class="bento-foot">
               <div class="chips mono"><span>React</span><span>PostGIS</span><span>R2</span><span>SSE</span></div>
               <span class="arrow mono">Details &rarr;</span>
@@ -591,6 +594,6 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/app.js?v=9"></script>
+  <script src="/app.js?v=10"></script>
 </body>
 </html>
