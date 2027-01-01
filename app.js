@@ -7,14 +7,30 @@
       context: "Sharing raw provider API keys across autonomous scripts and agents creates huge blast radius, zero cost attribution, and no defense against prompt-induced tool abuse or silent log tampering.",
       highlights: [
         "Issues short-lived Ed25519 (EdDSA) scoped JWTs with /.well-known/jwks.json discovery, per-tool 403 authorization, anti-escalation scope narrowing, and instant jti revocation via Valkey pub/sub.",
-        "Distributed PostgreSQL 16 + Valkey 8 stack (~93.5 MiB idle RAM on Raspberry Pi 4): atomic Lua token-bucket rate limits, exact + semantic response cache (0.9529 cosine similarity), and circuit-breaker failover across Gemini, OpenAI, and Ollama.",
-        "Native upstream SSE pass-through measuring live TTFT (639 ms on gemini-2.5-flash) and verified k6 load test: 1,528 reqs at 61.1 req/s, 0% errors, and all 1,531 advisory-locked SHA-256 + Ed25519 audit links intact at 50 concurrent VUs."
+        "Distributed Aiven PostgreSQL 18.7 + local Valkey 8 stack (~41 MiB gateway + 6 MiB cache RAM on Raspberry Pi 4): atomic Lua token-bucket rate limits, exact + semantic response cache (multimodal image_url bypass to prevent cross-image poisoning), and circuit-breaker failover.",
+        "Native upstream SSE pass-through measuring live TTFT (639 ms on gemini-2.5-flash) and verified k6 load test: 1,528 reqs at 61.1 req/s, 0% errors, and all 1,549 advisory-locked SHA-256 + Ed25519 audit links verified intact after cloud DB migration."
       ],
       tags: ["TypeScript", "Fastify", "PostgreSQL", "Valkey", "Ed25519", "Docker", "k6"],
       links: [
         { label: "Live Gateway", href: "https://ai.sombee.dev" },
         { label: "GitHub Repo", href: "https://github.com/som-bee/ai-gateway" },
         { label: "Architecture Docs", href: "https://github.com/som-bee/ai-gateway/blob/main/docs/architecture.md" }
+      ]
+    },
+    "green-mates-field": {
+      meta: "AI & Web · Featured · 2026",
+      title: "Green Mates Field (PBR PWA)",
+      summary: "Offline-first Progressive Web App for field biodiversity documentation with direct Cloudflare R2 uploads, managed PostGIS spatial storage, real-time SSE updates, and human-in-the-loop AI species triage.",
+      context: "Field volunteers in low-signal wetlands and woodlands need fast offline capture, accurate EXIF location tracking, conservation-safe GPS fuzzing, and reliable AI assistance without exposing raw LLM keys or losing data.",
+      highlights: [
+        "Offline-first capture pipeline: on-device JPEG EXIF GPS/date extraction, WebP compression, IndexedDB queue + cached Bengali/English species guide, direct presigned Cloudflare R2 uploads, and PostgreSQL FOR UPDATE SKIP LOCKED worker jobs.",
+        "Real-time Postgres LISTEN/NOTIFY → SSE event stream, perceptual dHash duplicate flagging, pinch-zoom review lightbox, AI Top-1 accuracy & confusion-pair eval dashboard, and role-safe hard deletion with full R2 cleanup.",
+        "Powered by managed Aiven PostgreSQL 18.7 + PostGIS 3.6.4 (strict CA TLS, conservation grid fuzzing for NT/VU/EN/CR species) and calls the Zero-Trust AI Agent Gateway using a scoped Ed25519 token."
+      ],
+      tags: ["TypeScript", "React", "PostGIS", "Cloudflare R2", "SSE", "PWA", "AI Vision"],
+      links: [
+        { label: "Live App", href: "https://field.greenmates.org" },
+        { label: "GitHub Repo", href: "https://github.com/som-bee/green-mates-field" }
       ]
     },
     "did-suite": {
