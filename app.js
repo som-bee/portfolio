@@ -29,7 +29,7 @@
       ],
       tags: ["TypeScript", "React", "PostGIS", "Cloudflare R2", "SSE", "PWA", "AI Vision"],
       links: [
-        { label: "Live App", href: "https://field.greenmates.org" },
+        { label: "Live App", href: "https://aranya.greenmates.org" },
         { label: "GitHub Repo", href: "https://github.com/som-bee/green-mates-field" }
       ]
     },
